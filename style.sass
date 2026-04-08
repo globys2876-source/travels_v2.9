@@ -1,0 +1,352 @@
+*
+  box-sizing: border-box
+
+a
+  color: #fff
+  display: inline-block
+  text-decoration: none
+p, h1, h2, h3, h4, h5, h6
+  margin: 0
+  display: block
+img
+  max-width: 100%
+  height: auto
+  vertical-align: bottom
+body
+  font-family: sans-serif
+  &.no-scroll
+    overflow: hidden
+.container
+  position: relative
+  max-width: 1140px
+  width: 100%
+  margin: 0 auto
+  padding: 0 15px
+.header
+  position: absolute
+  top: 0
+  left: 0
+  width: 100%
+  padding: 35px 0
+  z-index: 50
+  &__wrapper
+    display: flex
+    align-items: center
+    justify-content: space-between
+  &__logo-image
+    width: 120px
+  &__nav
+    display: flex
+    align-items: center
+    gap: 50px
+    transition: 0.4s ease
+  &__nav-link
+    font-size: 18px
+    font-weight: 500
+    transition: color 0.3s
+    &:hover
+      color: #e7685f
+  &__button
+    outline: none
+    border: none
+    background-color: #C9453B
+    font-size: 16px
+    color: #fff
+    border-radius: 5px
+    padding: 14px 35px
+    transition: 0.3s
+    cursor: pointer
+    &:hover
+      background-color: #e7685f
+    &--mobile
+      display: none
+.burger
+  display: none
+  width: 30px
+  height: 20px
+  position: relative
+  background: none
+  border: none
+  margin-right: 20px
+  cursor: pointer
+  z-index: 100
+  span, &::before, &::after
+    content: ""
+    position: absolute
+    left: 0
+    width: 100%
+    height: 2px
+    background-color: #fff
+    transition: 0.3s
+  &::before
+    top: 0
+  span
+    top: 9px
+  &::after
+    bottom: 0
+
+  &.active
+    span
+      opacity: 0
+    &::before
+      top: 9px
+      transform: rotate(45deg)
+    &::after
+      top: 9px
+      transform: rotate(-45deg)
+.banner
+  position: relative
+  height: 100vh
+  background-image: url("../img/banner.jpg")
+  background-position: center center
+  background-size: cover
+  display: flex
+  align-items: center
+  &::before
+    content: ""
+    position: absolute
+    top: 0
+    left: 0
+    background: rgba(0, 0, 0, 0.4)
+    width: 100%
+    height: 100%
+    pointer-events: none
+    z-index: 1
+  .container
+    z-index: 10
+  &__headline
+    max-width: 800px
+  &__title
+    font-weight: 700
+    color: #fff
+    font-size: 65px
+    margin-bottom: 30px
+  &__description
+    font-size: 18px
+    line-height: 1.5
+    color: #ffffff
+    margin-bottom: 40px
+    max-width: 600px
+  &__button
+    outline: none
+    border: none
+    background-color: #C9453B
+    font-size: 16px
+    color: #fff
+    border-radius: 5px
+    padding: 14px 35px
+    transition: 0.3s
+    cursor: pointer
+    &:hover
+      background-color: #e7685f
+.popular-locations
+  margin-top: 100px
+  text-align: center
+  &__title
+    font-size: 43px
+    font-weight: 600
+    color: #000
+    margin-bottom: 20px
+  &__description
+    max-width: 735px
+    margin: 0 auto 50px auto
+    font-size: 18px
+    font-weight: 400
+    color: #666
+  &__box
+    display: flex
+    gap: 30px
+    justify-content: space-between
+  &__box-item
+    flex: 1
+    text-align: left
+  &__box-image
+    width: 100%
+    border-radius: 5px 5px 0 0
+  &__box-footer
+    padding: 25px
+    border: 1px solid rgba(0, 0, 0, 0.1)
+    border-top: none
+    border-radius: 0 0 5px 5px
+  &__box-title
+    font-weight: 600
+    font-size: 24px
+    margin-bottom: 10px
+    color: #000
+.special-offer
+  margin-top: 100px
+  &__wrapper
+    text-align: center
+    margin-bottom: 60px
+  &__headline
+    color: #000
+    font-weight: 600
+    font-size: 43px
+    margin-bottom: 20px
+  &__subtitle
+    font-weight: 400
+    font-size: 18px
+    color: #666
+    max-width: 700px
+    margin: 0 auto
+  &__containers
+    display: flex
+    gap: 30px
+    justify-content: center
+  &__items
+    flex: 1 1 calc(33.333% - 30px)
+    min-width: 300px
+    border: 1px solid #eaeaea
+    padding: 20px
+    border-radius: 8px
+    &-star
+      margin-left: 40px
+  &__items-location
+    position: relative
+    top: 17px 
+  &__items-image img
+    width: 100%
+    border-radius: 5px
+    margin-bottom: 20px
+  &__items-title h6
+    font-size: 24px
+    font-weight: 600
+    color: #000
+    margin-bottom: 15px
+  &__items-action
+    display: flex
+    justify-content: space-between
+    align-items: center
+    margin-bottom: 15px
+  &__items-ttl
+    font-size: 18px
+    font-weight: 500
+    color: #000
+    margin-bottom: 5px
+    margin-left: 20px
+  &__items-txt
+    font-size: 16px
+    color: #666
+  &__items-reiting
+    font-weight: 600
+    margin-right: 30px
+  &__items-price strong
+    font-size: 24px
+    color: #C9453B
+.from-blog
+  margin-top: 100px
+  &__title
+    text-align: center
+    margin-bottom: 55px
+    h2
+      font-weight: 600
+      font-size: 43px
+      color: #000
+      margin-bottom: 20px
+    p
+      color: #666
+      font-size: 18px
+      max-width: 700px
+      margin: 0 auto
+  &__travels
+    display: flex
+    gap: 30px
+  &__travels-left
+    flex: 1
+  &__travels-left img
+    width: 100%
+    border-radius: 8px
+  &__travels-content
+    margin-top: 25px
+    h6
+      font-size: 24px
+      font-weight: 600
+      margin-bottom: 15px
+    p
+      font-size: 16px
+      color: #666
+      margin-bottom: 15px
+      line-height: 1.6
+    span
+      font-weight: 600
+      color: #C9453B
+  &__travels-right
+    flex: 1
+    display: flex
+    flex-direction: column
+    gap: 30px
+  &__travels__item
+    display: flex
+    gap: 20px
+    align-items: center
+  &__travels__img img
+    width: 150px
+    border-radius: 8px
+  &__travels__box
+    h6
+      font-size: 20px
+      font-weight: 600
+      margin-bottom: 10px
+    p
+      font-size: 14px
+      color: #666
+      margin-bottom: 10px
+    span
+      color: #C9453B
+      font-weight: 600
+.footer
+  margin-top: 100px
+  padding: 75px 0
+  background-color: #f9f9f9
+  &-list
+    list-style: none
+    padding: 0
+    margin: 0
+    display: grid
+    grid-template-columns: 2fr 1fr 1fr 2fr
+    gap: 30px
+  &-list__logo h2
+    font-size: 32px
+    color: #000
+    margin-bottom: 20px
+  &-list__text
+    font-size: 16px
+    color: #666
+    margin-bottom: 10px
+  &-list__messengers
+    list-style: none
+    padding: 0
+    display: flex
+    gap: 15px
+    margin-top: 20px
+  &-list__column
+    display: flex
+    flex-direction: column
+    gap: 15px
+  &-list__link
+    color: #666
+    transition: 0.3s
+    &:hover
+      color: #C9453B
+  &-list__email .footer-list__text
+    font-weight: 600
+    color: #000
+  &-list__control
+    display: flex
+    margin-top: 15px
+    input
+      padding: 12px 15px
+      border: 1px solid #ccc
+      border-radius: 5px 0 0 5px
+      outline: none
+      width: 100%
+    button
+      background-color: #C9453B
+      color: #fff
+      border: none
+      padding: 12px 25px
+      border-radius: 0 5px 5px 0
+      cursor: pointer
+      transition: 0.3s
+      &:hover
+        background-color: #e7685f

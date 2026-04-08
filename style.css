@@ -1,0 +1,514 @@
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: #fff;
+  display: inline-block;
+  text-decoration: none;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom;
+}
+
+body {
+  font-family: sans-serif;
+}
+body.no-scroll {
+  overflow: hidden;
+}
+
+.container {
+  position: relative;
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 35px 0;
+  z-index: 50;
+}
+.header__wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header__logo-image {
+  width: 120px;
+}
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+  transition: 0.4s ease;
+}
+.header__nav-link {
+  font-size: 18px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.header__nav-link:hover {
+  color: #e7685f;
+}
+.header__button {
+  outline: none;
+  border: none;
+  background-color: #C9453B;
+  font-size: 16px;
+  color: #fff;
+  border-radius: 5px;
+  padding: 14px 35px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.header__button:hover {
+  background-color: #e7685f;
+}
+.header__button--mobile {
+  display: none;
+}
+
+.burger {
+  display: none;
+  width: 30px;
+  height: 20px;
+  position: relative;
+  background: none;
+  border: none;
+  margin-right: 20px;
+  cursor: pointer;
+  z-index: 100;
+}
+.burger span, .burger::before, .burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #fff;
+  transition: 0.3s;
+}
+.burger::before {
+  top: 0;
+}
+.burger span {
+  top: 9px;
+}
+.burger::after {
+  bottom: 0;
+}
+.burger.active span {
+  opacity: 0;
+}
+.burger.active::before {
+  top: 9px;
+  transform: rotate(45deg);
+}
+.burger.active::after {
+  top: 9px;
+  transform: rotate(-45deg);
+}
+
+.banner {
+  position: relative;
+  height: 100vh;
+  background-image: url("../img/banner.jpg");
+  background-position: center center;
+  background-size: cover;
+  display: flex;
+  align-items: center;
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.4);
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.banner .container {
+  z-index: 10;
+}
+.banner__headline {
+  max-width: 800px;
+}
+.banner__title {
+  font-weight: 700;
+  color: #fff;
+  font-size: 65px;
+  margin-bottom: 30px;
+}
+.banner__description {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #ffffff;
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+.banner__button {
+  outline: none;
+  border: none;
+  background-color: #C9453B;
+  font-size: 16px;
+  color: #fff;
+  border-radius: 5px;
+  padding: 14px 35px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+.banner__button:hover {
+  background-color: #e7685f;
+}
+
+.popular-locations {
+  margin-top: 100px;
+  text-align: center;
+}
+.popular-locations__title {
+  font-size: 43px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 20px;
+}
+.popular-locations__description {
+  max-width: 735px;
+  margin: 0 auto 50px auto;
+  font-size: 18px;
+  font-weight: 400;
+  color: #666;
+}
+.popular-locations__box {
+  display: flex;
+  gap: 30px;
+  justify-content: space-between;
+}
+.popular-locations__box-item {
+  flex: 1;
+  text-align: left;
+}
+.popular-locations__box-image {
+  width: 100%;
+  border-radius: 5px 5px 0 0;
+}
+.popular-locations__box-footer {
+  padding: 25px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: none;
+  border-radius: 0 0 5px 5px;
+}
+.popular-locations__box-title {
+  font-weight: 600;
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.special-offer {
+  margin-top: 100px;
+}
+.special-offer__wrapper {
+  text-align: center;
+  margin-bottom: 60px;
+}
+.special-offer__headline {
+  color: #000;
+  font-weight: 600;
+  font-size: 43px;
+  margin-bottom: 20px;
+}
+.special-offer__subtitle {
+  font-weight: 400;
+  font-size: 18px;
+  color: #666;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.special-offer__containers {
+  display: flex;
+  gap: 30px;
+  justify-content: center;
+}
+.special-offer__items {
+  flex: 1 1 calc(33.333% - 30px);
+  min-width: 300px;
+  border: 1px solid #eaeaea;
+  padding: 20px;
+  border-radius: 8px;
+}
+.special-offer__items-star {
+  margin-left: 40px;
+}
+.special-offer__items-location {
+  position: relative;
+  top: 17px;
+}
+.special-offer__items-image img {
+  width: 100%;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+.special-offer__items-title h6 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 15px;
+}
+.special-offer__items-action {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+.special-offer__items-ttl {
+  font-size: 18px;
+  font-weight: 500;
+  color: #000;
+  margin-bottom: 5px;
+  margin-left: 20px;
+}
+.special-offer__items-txt {
+  font-size: 16px;
+  color: #666;
+}
+.special-offer__items-reiting {
+  font-weight: 600;
+  margin-right: 30px;
+}
+.special-offer__items-price strong {
+  font-size: 24px;
+  color: #C9453B;
+}
+
+.from-blog {
+  margin-top: 100px;
+}
+.from-blog__title {
+  text-align: center;
+  margin-bottom: 55px;
+}
+.from-blog__title h2 {
+  font-weight: 600;
+  font-size: 43px;
+  color: #000;
+  margin-bottom: 20px;
+}
+.from-blog__title p {
+  color: #666;
+  font-size: 18px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+.from-blog__travels {
+  display: flex;
+  gap: 30px;
+}
+.from-blog__travels-left {
+  flex: 1;
+}
+.from-blog__travels-left img {
+  width: 100%;
+  border-radius: 8px;
+}
+.from-blog__travels-content {
+  margin-top: 25px;
+}
+.from-blog__travels-content h6 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+.from-blog__travels-content p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+.from-blog__travels-content span {
+  font-weight: 600;
+  color: #C9453B;
+}
+.from-blog__travels-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.from-blog__travels__item {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.from-blog__travels__img img {
+  width: 150px;
+  border-radius: 8px;
+}
+.from-blog__travels__box h6 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.from-blog__travels__box p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 10px;
+}
+.from-blog__travels__box span {
+  color: #C9453B;
+  font-weight: 600;
+}
+
+.footer {
+  margin-top: 100px;
+  padding: 75px 0;
+  background-color: #f9f9f9;
+}
+.footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 30px;
+}
+.footer-list__logo h2 {
+  font-size: 32px;
+  color: #000;
+  margin-bottom: 20px;
+}
+.footer-list__text {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 10px;
+}
+.footer-list__messengers {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+.footer-list__column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.footer-list__link {
+  color: #666;
+  transition: 0.3s;
+}
+.footer-list__link:hover {
+  color: #C9453B;
+}
+.footer-list__email .footer-list__text {
+  font-weight: 600;
+  color: #000;
+}
+.footer-list__control {
+  display: flex;
+  margin-top: 15px;
+}
+.footer-list__control input {
+  padding: 12px 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px 0 0 5px;
+  outline: none;
+  width: 100%;
+}
+.footer-list__control button {
+  background-color: #C9453B;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 0 5px 5px 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.footer-list__control button:hover {
+  background-color: #e7685f;
+}
+
+@media (max-width: 992px) {
+  .banner__title {
+    font-size: 45px;
+  }
+  .from-blog__travels {
+    flex-direction: column;
+  }
+  .footer-list {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  .special-offer__containers {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+  .header__nav {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.95);
+    flex-direction: column;
+    justify-content: center;
+    z-index: 90;
+  }
+  .header__nav.active {
+    right: 0;
+  }
+  .header__button--desktop {
+    display: none;
+  }
+  .header__button--mobile {
+    display: block;
+    margin-top: 20px;
+  }
+  .banner__title {
+    font-size: 36px;
+  }
+  .popular-locations__box {
+    flex-direction: column;
+  }
+  .special-offer__items {
+    flex: 1 1 100%;
+  }
+  .from-blog__travels__item {
+    flex-direction: column;
+    text-align: center;
+  }
+  .from-blog__travels__img img {
+    width: 100%;
+  }
+  .footer-list {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .footer-list__messengers {
+    justify-content: center;
+  }
+  .footer-list__column {
+    align-items: center;
+  }
+}/*# sourceMappingURL=style.css.map */

@@ -1,0 +1,68 @@
+@media (max-width: 992px)
+  .banner__title
+    font-size: 45px
+  .banner
+   height: 100dvh 
+   background-position: 100%
+  .from-blog__travels
+    flex-direction: column
+
+  .footer-list
+    grid-template-columns: 1fr 1fr
+    gap: 40px
+  .special-offer__containers
+    display: flex
+    flex-wrap: wrap
+  .special-offer__items-star
+    margin-left: 60%
+@media (max-width: 768px)
+  .burger
+    display: block
+  .header__nav
+    position: fixed
+    top: 0
+    right: -100%
+    width: 100%
+    height: 100vh
+    background-color: rgba(0, 0, 0, 0.95)
+    flex-direction: column
+    justify-content: center
+    z-index: 90
+    &.active
+      right: 0
+
+  .header__button--desktop
+    display: none
+
+  .header__button--mobile
+    display: block
+    margin-top: 20px
+
+  .banner__title
+    font-size: 36px
+
+  .popular-locations__box
+    flex-direction: column
+
+  .special-offer__items
+    flex: 1 1 100%
+
+  .from-blog__travels__item
+    flex-direction: column
+    text-align: center
+
+  .from-blog__travels__img img
+    width: 100%
+
+  .footer-list
+    grid-template-columns: 1fr
+    text-align: center
+
+  .footer-list__messengers
+    justify-content: center
+
+  .footer-list__column
+    align-items: center
+@media (max-width: 500px)
+  .special-offer__items-star
+    margin-left: 30%
